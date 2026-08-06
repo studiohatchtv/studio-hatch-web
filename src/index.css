@@ -1,15 +1,16 @@
 :root {
-  /* Brand palette */
-  --cyan: #06b6d4;
-  --cyan-light: #67e8f9;
-  --cyan-dark: #0e7490;
-  --bg: #0a0b10;
-  --surface: #13151c;
-  --surface-2: #1b1d26;
-  --text: #f4f5f8;
-  --gray: #6e727e;
-  --teal-deep: #155e75;
-  --navy-deep: #083344;
+  /* Brand palette — white + cobalt navy */
+  --cyan: #082db2;          /* primary accent (kobalt) */
+  --cyan-light: #3b5bd9;    /* light accent */
+  --cyan-dark: #12296b;     /* deep navy */
+  --bg: #ffffff;            /* page background */
+  --surface: #f4f6fc;       /* card surface */
+  --surface-2: #ebeef7;     /* secondary surface */
+  --text: #0a1a4d;          /* body text (deep navy) */
+  --gray: #5b6478;          /* muted text */
+  --teal-deep: #12296b;     /* deep navy (card media) */
+  --navy-deep: #0a1a4d;     /* deepest navy */
+  --on-dark: #f4f5f8;       /* text on dark navy cards */
 
   --font-display: "Bodoni Moda", serif;
   --font-body: "DM Sans", system-ui, sans-serif;
@@ -166,7 +167,7 @@ section {
 
 /* Utility */
 .glow-text {
-  background: linear-gradient(120deg, #fff 0%, var(--cyan-light) 60%, var(--cyan) 100%);
+  background: linear-gradient(120deg, var(--cyan-dark) 0%, var(--cyan) 60%, var(--cyan-light) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

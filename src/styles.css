@@ -9,7 +9,7 @@
   border-bottom: 1px solid transparent;
 }
 .header.scrolled {
-  background: rgba(10, 11, 16, 0.78);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   border-bottom-color: rgba(255, 255, 255, 0.07);
 }
@@ -28,7 +28,7 @@
   height: 34px;
   width: 34px;
   object-fit: contain;
-  filter: invert(1) brightness(1.6);
+  filter: none;
 }
 .brand-name {
   font-family: var(--font-display);
@@ -51,7 +51,7 @@
 .nav-links a {
   font-size: 0.92rem;
   font-weight: 500;
-  color: #cbcdd6;
+  color: var(--gray);
   position: relative;
   padding: 4px 0;
   transition: color 0.25s ease;
@@ -130,7 +130,7 @@
     position: fixed;
     inset: 76px 0 auto 0;
     flex-direction: column;
-    background: rgba(10, 11, 16, 0.97);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     padding: 28px 24px 36px;
@@ -209,7 +209,7 @@
 .hero p {
   margin: 28px 0 0;
   font-size: clamp(1.02rem, 1.6vw, 1.28rem);
-  color: #c3c6cf;
+  color: var(--gray);
   max-width: 56ch;
 }
 .hero-cta {
@@ -267,7 +267,7 @@
   position: relative;
 }
 .pillar p {
-  color: #c8cbd4;
+  color: var(--on-dark);
   margin-top: 14px;
   position: relative;
 }
@@ -338,7 +338,7 @@
   font-weight: 500;
 }
 .cc-desc {
-  color: #aeb1bb;
+  color: var(--gray);
   font-size: 0.95rem;
 }
 .cc-foot {
@@ -376,7 +376,7 @@
   font-size: 1.5rem;
 }
 .extra p {
-  color: #b3b6c0;
+  color: var(--gray);
 }
 .extra-cta {
   margin-top: 4px;
@@ -481,7 +481,7 @@
   font-size: clamp(1.8rem, 4vw, 3rem);
 }
 .newsletter p {
-  color: #d6eef3;
+  color: var(--on-dark);
   margin: 16px auto 0;
   max-width: 52ch;
 }
@@ -554,7 +554,7 @@
   font-style: italic;
   font-size: clamp(1.3rem, 2.4vw, 2rem);
   line-height: 1.5;
-  color: #dfe1e8;
+  color: var(--text);
   max-width: 30ch;
 }
 .about-split {
@@ -579,7 +579,7 @@
   color: var(--cyan-light);
 }
 .value p {
-  color: #adb0ba;
+  color: var(--gray);
   margin-top: 10px;
   font-size: 0.95rem;
 }
@@ -659,7 +659,7 @@
   height: 38px;
   width: 38px;
   object-fit: contain;
-  filter: invert(1) brightness(1.6);
+  filter: none;
 }
 .footer-brand p {
   color: var(--gray);
@@ -676,7 +676,7 @@
 }
 .footer-col a {
   display: block;
-  color: #c1c4ce;
+  color: var(--gray);
   font-size: 0.94rem;
   margin-bottom: 12px;
   transition: color 0.2s ease;

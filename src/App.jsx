@@ -11,6 +11,7 @@ import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import ComingSoon from "./pages/ComingSoon.jsx";
 import { COMING_SOON, PREVIEW_KEY } from "./lib/config.js";
+import { usePageTracking } from "./lib/usePageTracking.js";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -41,6 +42,7 @@ function useUnlocked() {
 }
 
 export default function App() {
+  usePageTracking();
   const unlocked = useUnlocked();
 
   if (COMING_SOON && !unlocked) {
