@@ -265,6 +265,7 @@
 .pillar h3 {
   font-size: 1.7rem;
   position: relative;
+  color: var(--on-dark);
 }
 .pillar p {
   color: var(--on-dark);
@@ -275,6 +276,10 @@
   margin-top: 26px;
   align-self: flex-start;
   position: relative;
+}
+.pillar .btn-ghost {
+  color: var(--on-dark);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 /* ============ Section header ============ */
@@ -461,6 +466,7 @@
   font-size: 2rem;
   position: relative;
   z-index: 1;
+  color: var(--on-dark);
 }
 @media (max-width: 820px) {
   .teaser {
@@ -479,6 +485,7 @@
 }
 .newsletter h2 {
   font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--on-dark);
 }
 .newsletter p {
   color: var(--on-dark);

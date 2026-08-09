@@ -106,7 +106,7 @@ export default function Home() {
                 {t.workshopsTeaser.cta}
               </Link>
             </div>
-            <div className="teaser-visual grad-teal glow-text">hatch atölyeler</div>
+            <div className="teaser-visual grad-teal">hatch atölyeler</div>
           </div>
         </div>
       </section>
