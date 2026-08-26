@@ -20,8 +20,8 @@ export default function Footer() {
         <div className="footer-col">
           <h4>{t.footer.explore}</h4>
           <Link to="/sergiler">{t.nav.exhibitions}</Link>
-          <Link to="/etkinlikler">{t.nav.events}</Link>
-          <Link to="/atolyeler">{t.nav.workshops}</Link>
+          <Link to="/program">{t.nav.program}</Link>
+          <Link to="/wellness">{t.nav.wellness}</Link>
           <Link to="/magaza">{t.nav.shop}</Link>
           <Link to="/hakkimizda">{t.nav.about}</Link>
         </div>

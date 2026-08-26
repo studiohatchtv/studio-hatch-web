@@ -3,12 +3,23 @@ export const STRINGS = {
     nav: {
       home: "Ana Sayfa",
       exhibitions: "Sergiler",
-      events: "Etkinlikler",
-      workshops: "Atölyeler",
+      program: "Program",
+      wellness: "Wellness",
       shop: "Mağaza",
       about: "Hakkımızda",
       contact: "İletişim",
       tickets: "Bilet Al",
+    },
+    program: {
+      eyebrow: "Program",
+      title: "Etkinlikler & Atölyeler",
+      lead: "Konuşmalar, performanslar, aile programları ve üretim atölyeleri — tek programda.",
+      eventsTitle: "Etkinlikler",
+      workshopsTitle: "Atölyeler",
+      empty: "Bu başlıkta şu anda planlanmış içerik yok. Bültenimize kaydolun, ilk siz haberdar olun.",
+    },
+    wellnessPage: {
+      lead: "Sabah saatlerinde beden, nefes, hareket ve duyulara odaklanan programlar. HATCH sabahları bir başlangıç ritüeli.",
     },
     hero: {
       eyebrow: "Bursa · HighGarden Balat · 2026",
@@ -192,12 +203,23 @@ export const STRINGS = {
     nav: {
       home: "Home",
       exhibitions: "Exhibitions",
-      events: "Events",
-      workshops: "Workshops",
+      program: "Program",
+      wellness: "Wellness",
       shop: "Shop",
       about: "About",
       contact: "Contact",
       tickets: "Get Tickets",
+    },
+    program: {
+      eyebrow: "Program",
+      title: "Events & Workshops",
+      lead: "Talks, performances, family programs and production workshops — in one program.",
+      eventsTitle: "Events",
+      workshopsTitle: "Workshops",
+      empty: "Nothing is scheduled here right now. Join our newsletter to be the first to know.",
+    },
+    wellnessPage: {
+      lead: "Morning programs focused on body, breath, movement and the senses. HATCH mornings are an opening ritual.",
     },
     hero: {
       eyebrow: "Bursa · HighGarden Balat · 2026",

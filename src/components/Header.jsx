@@ -18,8 +18,8 @@ export default function Header() {
   const links = [
     { to: "/", label: t.nav.home, end: true },
     { to: "/sergiler", label: t.nav.exhibitions },
-    { to: "/etkinlikler", label: t.nav.events },
-    { to: "/atolyeler", label: t.nav.workshops },
+    { to: "/program", label: t.nav.program },
+    { to: "/wellness", label: t.nav.wellness },
     { to: "/magaza", label: t.nav.shop },
     { to: "/hakkimizda", label: t.nav.about },
     { to: "/iletisim", label: t.nav.contact },
