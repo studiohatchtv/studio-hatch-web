@@ -968,3 +968,35 @@
 .ed-block-name { font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 700; margin-bottom: 12px; font-family: var(--font-display); }
 .ed-block-text { max-width: 40ch; opacity: 0.86; font-size: 0.96rem; }
 @media (max-width: 720px) { .ed-grid { grid-template-columns: 1fr; } }
+
+/* ===== Pinned scroll scene (three times of day) ===== */
+.pin-scene { position: relative; }
+.pin-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.pin-layer { position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; transform: scale(1.02); transition: opacity 0.6s ease, transform 0.6s ease; pointer-events: none; }
+.pin-layer.on { opacity: 1; transform: none; pointer-events: auto; }
+.pin-wellness { background: var(--surface); color: var(--text); }
+.pin-frida { background: var(--cyan-dark); color: #fff; }
+.pin-nocturne { background: var(--navy-deep); color: #fff; }
+.pin-inner { max-width: 760px; }
+.pin-meta { display: flex; gap: 22px; padding-bottom: 18px; margin-bottom: 30px; border-bottom: 1px solid currentColor; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+.pin-title { font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-weight: 700; line-height: 1.0; letter-spacing: -0.02em; white-space: pre-line; }
+.pin-frida .pin-title, .pin-nocturne .pin-title { color: #fff; }
+.pin-text { margin-top: 20px; max-width: 46ch; font-size: 1.05rem; opacity: 0.86; }
+.pin-list { list-style: none; margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.pin-list li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 500; opacity: 0.86; }
+.pin-mk { color: var(--cyan-light); }
+.pin-wellness .pin-mk { color: var(--cyan); }
+.pin-cta { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+.pin-frida .btn-primary, .pin-nocturne .btn-primary { background: #fff; color: var(--cyan-dark); }
+.pin-frida .btn-primary:hover, .pin-nocturne .btn-primary:hover { background: rgba(255,255,255,0.88); }
+.pin-frida .btn-secondary, .pin-nocturne .btn-secondary { color: #fff; border-color: rgba(255,255,255,0.4); }
+.pin-nav { position: absolute; right: var(--page-x); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; font-size: 0.72rem; letter-spacing: 0.1em; z-index: 5; font-variant-numeric: tabular-nums; }
+.pin-nav.nav-dark span { color: var(--text); }
+.pin-nav.nav-light span { color: #fff; }
+.pin-nav span { opacity: 0.35; transition: opacity 0.3s; }
+.pin-nav span.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .pin-scene { height: auto !important; }
+  .pin-sticky { position: static; height: auto; }
+  .pin-layer { position: static; opacity: 1; transform: none; min-height: 90vh; }
+}

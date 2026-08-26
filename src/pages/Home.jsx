@@ -1,33 +1,66 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { useReveal } from "../lib/useReveal.js";
-import { useParallax } from "../lib/useParallax.js";
 import { TICKET_URL } from "../lib/config.js";
 import Newsletter from "../components/Newsletter.jsx";
 
-function Split({ side, tone, index, time, eyebrow, title, text, items, cta, cta2 }) {
-  const media = useParallax(0.1);
+// Pinned scene: one sticky stage, scroll swaps Wellness → Frida → Nocturne.
+function PinnedScene() {
+  const { t } = useLang();
+  const ref = useRef(null);
+  const [idx, setIdx] = useState(0);
+
+  const scenes = [
+    { tone: "wellness", meta: t.wellness.index, sub: t.wellness.time, title: t.wellness.title, text: t.wellness.text, items: t.wellness.items, cta: t.wellness.cta },
+    { tone: "frida", meta: t.frida.index, sub: t.frida.eyebrow, title: t.frida.title, text: t.frida.text, items: t.frida.items, cta: t.frida.cta1, cta2: t.frida.cta2 },
+    { tone: "nocturne", meta: t.nocturne.index, sub: t.nocturne.time, title: t.nocturne.title, text: t.nocturne.text, items: t.nocturne.items, cta: t.nocturne.cta },
+  ];
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+      const p = scrolled / Math.max(total, 1);
+      setIdx(Math.min(scenes.length - 1, Math.floor(p * scenes.length + 0.001)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <section className={`ed-split ${side === "right" ? "ed-split-rev" : ""}`}>
-      <div className="ed-split-media-wrap">
-        <div ref={media} className={`ed-split-media ed-media-${tone}`} aria-hidden="true" />
-      </div>
-      <div className="ed-split-body reveal">
-        <div className="ed-split-meta">
-          <span>{index}</span>
-          {time && <span>{time}</span>}
-        </div>
-        {eyebrow && <span className="eyebrow ed-split-eyebrow">{eyebrow}</span>}
-        <h2 className="ed-split-title">{title}</h2>
-        <p className="ed-split-text">{text}</p>
-        <ul className="ed-list">
-          {items.map((i) => (
-            <li key={i}><span className="ed-list-mk">↳</span>{i}</li>
+    <section ref={ref} className="pin-scene" style={{ height: `${scenes.length * 100}vh` }}>
+      <div className="pin-sticky">
+        {scenes.map((s, i) => (
+          <div key={s.tone} className={`pin-layer pin-${s.tone} ${i === idx ? "on" : i < idx ? "past" : ""}`}>
+            <div className="container pin-inner">
+              <div className="pin-meta">
+                <span>{s.meta}</span>
+                <span>{s.sub}</span>
+              </div>
+              <h2 className="pin-title">{s.title}</h2>
+              <p className="pin-text">{s.text}</p>
+              <ul className="pin-list">
+                {s.items.map((it) => (
+                  <li key={it}><span className="pin-mk">↳</span>{it}</li>
+                ))}
+              </ul>
+              <div className="pin-cta">
+                <Link className="btn btn-primary" to="/sergiler">{s.cta}</Link>
+                {s.cta2 && <a className="btn btn-secondary" href={TICKET_URL} target="_blank" rel="noreferrer">{s.cta2}</a>}
+              </div>
+            </div>
+          </div>
+        ))}
+        <div className={`pin-nav ${scenes[idx].tone === "wellness" ? "nav-dark" : "nav-light"}`} aria-hidden="true">
+          {scenes.map((s, i) => (
+            <span key={s.tone} className={i === idx ? "on" : ""}>0{i + 1}</span>
           ))}
-        </ul>
-        <div className="ed-split-cta">
-          <Link className="btn btn-primary" to="/sergiler">{cta}</Link>
-          {cta2 && <a className="btn btn-secondary" href={TICKET_URL} target="_blank" rel="noreferrer">{cta2}</a>}
         </div>
       </div>
     </section>
@@ -66,25 +99,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Three times of day — parallax splits */}
-      <Split
-        side="left" tone="wellness"
-        index={t.wellness.index} time={t.wellness.time}
-        title={t.wellness.title} text={t.wellness.text}
-        items={t.wellness.items} cta={t.wellness.cta}
-      />
-      <Split
-        side="right" tone="frida"
-        index={t.frida.index} eyebrow={t.frida.eyebrow}
-        title={t.frida.title} text={t.frida.text}
-        items={t.frida.items} cta={t.frida.cta1} cta2={t.frida.cta2}
-      />
-      <Split
-        side="left" tone="nocturne"
-        index={t.nocturne.index} time={t.nocturne.time}
-        title={t.nocturne.title} text={t.nocturne.text}
-        items={t.nocturne.items} cta={t.nocturne.cta}
-      />
+      {/* Three times of day — pinned scroll scene */}
+      <PinnedScene />
 
       {/* Experiences — editorial grid */}
       <section className="ed-grid-wrap">
