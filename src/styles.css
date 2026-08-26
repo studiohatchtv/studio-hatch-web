@@ -892,3 +892,40 @@
 .cs-foot a:hover {
   color: var(--cyan-light);
 }
+
+/* ===================== Editorial museum ===================== */
+.btn { border-radius: var(--radius); font-family: var(--font-body); font-weight: 500; letter-spacing: 0.01em; }
+.btn-primary { background: var(--cyan-dark); color: #fff; }
+.btn-primary:hover { background: var(--cyan); }
+.btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn-secondary:hover { border-color: var(--text); }
+
+.hero-ed { padding-top: 76px; background: var(--bg); }
+.hero-ed-grid {
+  display: grid; grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 56px); align-items: end;
+  padding-block: clamp(48px, 9vh, 120px) 20px;
+}
+.hero-ed-title { font-size: clamp(2.6rem, 6.5vw, 5.5rem); line-height: 0.98; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.hero-ed-accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; color: var(--cyan-dark); }
+.hero-ed-sub { margin-top: 24px; max-width: 42ch; color: var(--gray); font-size: 1.05rem; }
+.hero-ed .hero-cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.hero-ed-media {
+  aspect-ratio: 3/4; position: relative; overflow: hidden; border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--cyan-dark), #0a1440);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; color: #fff;
+  transition: transform var(--dur, 0.3s) ease;
+}
+.hero-ed-media::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 62% 32%, rgba(8,45,178,0.55), transparent 60%); }
+.hero-ed-media:hover { transform: translateY(-3px); }
+.hero-ed-media-label { position: relative; z-index: 1; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+.hero-ed-media-title { position: relative; z-index: 1; font-size: 1.35rem; font-weight: 700; margin-top: 4px; font-family: var(--font-display); }
+.hero-ed-meta {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding-block: 16px 28px; border-top: 1px solid var(--line); margin-top: 8px;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+}
+@media (max-width: 820px) {
+  .hero-ed-grid { grid-template-columns: 1fr; }
+  .hero-ed-media { aspect-ratio: 16/10; margin-top: 24px; }
+}

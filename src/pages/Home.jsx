@@ -16,26 +16,30 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero">
-        <div className="hero-bg" />
-        <div className="hero-grid" />
-        <div className="container hero-inner">
-          <span className="eyebrow">{t.hero.eyebrow}</span>
-          <h1>
-            {t.hero.title} <span className="accent glow-text">{t.hero.titleAccent}</span>
-          </h1>
-          <p>{t.hero.subtitle}</p>
-          <div className="hero-cta">
-            <a className="btn btn-primary" href={TICKET_URL} target="_blank" rel="noreferrer">
-              {t.hero.ctaTickets}
-            </a>
-            <Link className="btn btn-ghost" to="/sergiler">
-              {t.hero.ctaExplore}
-            </Link>
+      {/* Hero — editorial museum */}
+      <section className="hero-ed">
+        <div className="container hero-ed-grid">
+          <div className="hero-ed-left">
+            <span className="eyebrow">{t.hero.eyebrow}</span>
+            <h1 className="hero-ed-title">
+              {t.hero.title} <em className="hero-ed-accent">{t.hero.titleAccent}</em> {t.hero.titleRest}
+            </h1>
+            <p className="hero-ed-sub">{t.hero.subtitle}</p>
+            <div className="hero-cta">
+              <Link className="btn btn-primary" to="/sergiler">{t.hero.ctaExplore}</Link>
+              <a className="btn btn-secondary" href={TICKET_URL} target="_blank" rel="noreferrer">{t.hero.ctaTickets}</a>
+            </div>
           </div>
+          <Link to="/sergiler" className="hero-ed-media">
+            <span className="hero-ed-media-label">{t.hero.fridaLabel}</span>
+            <span className="hero-ed-media-title">{t.hero.fridaTitle}</span>
+          </Link>
         </div>
-        <div className="scroll-hint">scroll ↓</div>
+        <div className="container hero-ed-meta">
+          <span>↓ {t.hero.scrollHint}</span>
+          <span>{t.hero.metaMid}</span>
+          <span>{t.hero.metaRight}</span>
+        </div>
       </section>
 
       {/* Pillars */}

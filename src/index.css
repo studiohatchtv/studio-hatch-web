@@ -1,23 +1,24 @@
 :root {
-  /* Brand palette — white + cobalt navy */
-  --cyan: #082db2;          /* primary accent (kobalt) */
-  --cyan-light: #3b5bd9;    /* light accent */
+  /* Brand palette — editorial museum: white · navy · black */
+  --cyan: #082db2;          /* bright navy accent (links, highlights) */
+  --cyan-light: #4a63c9;    /* light navy */
   --cyan-dark: #12296b;     /* deep navy */
-  --bg: #ffffff;            /* page background */
-  --surface: #f4f6fc;       /* card surface */
-  --surface-2: #ebeef7;     /* secondary surface */
-  --text: #0a1a4d;          /* body text (deep navy) */
-  --gray: #5b6478;          /* muted text */
+  --bg: #fbfbfc;            /* paper-white page background */
+  --surface: #f2f3f7;       /* light surface */
+  --surface-2: #e7e8ee;     /* secondary surface */
+  --text: #101014;          /* body text (near-black) */
+  --gray: #6e6f76;          /* muted text */
   --teal-deep: #12296b;     /* deep navy (card media) */
-  --navy-deep: #0a1a4d;     /* deepest navy */
-  --on-dark: #f4f5f8;       /* text on dark navy cards */
+  --navy-deep: #101014;     /* black */
+  --on-dark: #f4f5f8;       /* text on dark cards */
+  --line: rgba(16, 16, 20, 0.14);
 
-  --font-display: "Bodoni Moda", serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --font-accent: "Cormorant Garamond", serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: Georgia, "Times New Roman", serif;
 
-  --maxw: 1280px;
-  --radius: 16px;
+  --maxw: 1320px;
+  --radius: 3px;
 }
 
 * {
