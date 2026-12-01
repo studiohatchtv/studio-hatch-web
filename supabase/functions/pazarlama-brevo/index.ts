@@ -7,7 +7,8 @@
 //                          (kişi zaten bülten listesindeyse dokunulmaz)
 // Kişiler hiçbir zaman bülten listesinden çıkarılmaz; abonelikten çıkma Brevo'nun kendi linkiyle olur.
 //
-// Güvenlik: çağrı "x-gizli" başlığıyla gelir; değer veritabanındaki senkron_gizli('brevo') ile karşılaştırılır.
+// Güvenlik: çağrı "x-gizli" başlığıyla gelir; değer fonksiyon sırrı PAZARLAMA_GIZLI ile
+// (tanımlı değilse veritabanındaki senkron_gizli('brevo') ile) karşılaştırılır.
 // Kurulum: Edge Functions -> Deploy new function -> adı "pazarlama-brevo", bu kodu yapıştır,
 //          "Verify JWT" KAPALI. BREVO_API_KEY sırrı zaten tanımlı (brevo-sync ile ortak).
 
@@ -23,10 +24,12 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
   auth: { persistSession: false },
 });
 
-let gizliCache: string | null = null;
+// Anahtar önce fonksiyon sırrından (PAZARLAMA_GIZLI), yoksa veritabanından okunur
+let gizliCache: string | null = Deno.env.get("PAZARLAMA_GIZLI") || null;
 async function gizli(): Promise<string | null> {
   if (gizliCache) return gizliCache;
-  const { data } = await db.from("senkron_gizli").select("deger").eq("anahtar", "brevo").maybeSingle();
+  const { data, error } = await db.from("senkron_gizli").select("deger").eq("anahtar", "brevo").maybeSingle();
+  if (error) console.error("senkron_gizli okunamadı", error.message);
   gizliCache = data?.deger ?? null;
   return gizliCache;
 }
