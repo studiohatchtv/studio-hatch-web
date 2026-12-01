@@ -7,12 +7,10 @@
 //                          (kişi zaten bülten listesindeyse dokunulmaz)
 // Kişiler hiçbir zaman bülten listesinden çıkarılmaz; abonelikten çıkma Brevo'nun kendi linkiyle olur.
 //
-// Güvenlik: çağrı "x-gizli" başlığıyla gelir; değer fonksiyon sırrı PAZARLAMA_GIZLI ile
-// (tanımlı değilse veritabanındaki senkron_gizli('brevo') ile) karşılaştırılır.
+// Güvenlik: çağrı "x-gizli" başlığıyla gelir; veritabanındaki pazarlama_brevo_dogrula() ile kontrol edilir.
 // Kurulum: Edge Functions -> Deploy new function -> adı "pazarlama-brevo", bu kodu yapıştır,
 //          "Verify JWT" KAPALI. BREVO_API_KEY sırrı zaten tanımlı (brevo-sync ile ortak).
-
-import { createClient } from "jsr:@supabase/supabase-js@2";
+//          Başka sır gerekmez.
 
 const BREVO_API_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const LIST_IZINLI = Number(Deno.env.get("BREVO_LIST_ID") ?? "3") || 3;
@@ -20,18 +18,22 @@ const LIST_IZINSIZ = Number(Deno.env.get("BREVO_IZINSIZ_LIST_ID") ?? "4") || 4;
 const BREVO = "https://api.brevo.com/v3";
 const H = { "api-key": BREVO_API_KEY, "content-type": "application/json", accept: "application/json" };
 
-const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
-  auth: { persistSession: false },
-});
-
-// Anahtar önce fonksiyon sırrından (PAZARLAMA_GIZLI), yoksa veritabanından okunur
-let gizliCache: string | null = Deno.env.get("PAZARLAMA_GIZLI") || null;
-async function gizli(): Promise<string | null> {
-  if (gizliCache) return gizliCache;
-  const { data, error } = await db.from("senkron_gizli").select("deger").eq("anahtar", "brevo").maybeSingle();
-  if (error) console.error("senkron_gizli okunamadı", error.message);
-  gizliCache = data?.deger ?? null;
-  return gizliCache;
+// Anahtar veritabanına sorulur (pazarlama_brevo_dogrula); doğru anahtar önbelleğe alınır
+const SB_URL = "https://qchvgklnydqizjoosfpd.supabase.co";
+const SB_KEY = "sb_publishable_Et4lHFmkn_bMUylPFAagXA_UtAmFVoo";
+let dogruAnahtar: string | null = null;
+async function anahtarDogru(g: string | null): Promise<boolean> {
+  if (!g) return false;
+  if (dogruAnahtar && g === dogruAnahtar) return true;
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/pazarlama_brevo_dogrula`, {
+    method: "POST",
+    headers: { apikey: SB_KEY, "content-type": "application/json" },
+    body: JSON.stringify({ p_gizli: g }),
+  });
+  if (!r.ok) { console.error("dogrula hata", r.status, await r.text()); return false; }
+  const ok = (await r.json()) === true;
+  if (ok) dogruAnahtar = g;
+  return ok;
 }
 
 // Brevo hız sınırı (429) gelirse kısa bekleyip tekrar dener (toplu gönderimde gerekli)
@@ -55,8 +57,7 @@ function isimler(ad: string | null | undefined) {
 
 Deno.serve(async (req) => {
   try {
-    const beklenen = await gizli();
-    if (!beklenen || req.headers.get("x-gizli") !== beklenen) return json({ error: "yetkisiz" }, 401);
+    if (!(await anahtarDogru(req.headers.get("x-gizli")))) return json({ error: "yetkisiz" }, 401);
 
     const { email: ham, ad, izinli } = await req.json();
     const email = String(ham ?? "").trim().toLowerCase();

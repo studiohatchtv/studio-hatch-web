@@ -123,6 +123,15 @@ insert into public.senkron_gizli (anahtar, deger)
   values ('brevo', replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', ''))
   on conflict (anahtar) do nothing;
 
+-- pazarlama-brevo fonksiyonu gelen anahtarı buna sorar (anahtarın kendisi dışarı çıkmaz; sadece doğru/yanlış)
+create or replace function public.pazarlama_brevo_dogrula(p_gizli text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce(p_gizli is not null and exists (
+    select 1 from public.senkron_gizli where anahtar = 'brevo' and deger = p_gizli), false);
+$$;
+revoke all on function public.pazarlama_brevo_dogrula(text) from public;
+grant execute on function public.pazarlama_brevo_dogrula(text) to anon;
+
 create or replace function public.pazarlama_brevo_istek(p_email text, p_ad text, p_izinli boolean)
 returns void language plpgsql security definer set search_path = public as $$
 declare v_gizli text;
