@@ -1,6 +1,6 @@
 -- studio HATCH · Pazarlama Kişileri (Passo + Flow kiosk + HATCH'e Katıl birleşik liste)
 -- Pazarlama paneli → "Pazarlama Listesi" sekmesi bu tabloyu okur.
--- Kişisel veri: yalnızca adminler okur/yazar. Brevo'ya OTOMATİK GİTMEZ (newsletter_subscribers'tan ayrı).
+-- Kişisel veri: yalnızca adminler okur/yazar. Brevo senkronu: pazarlama-senkron.sql (bölüm 2).
 -- Depends on public.is_admin() (studio-hatch/supabase/schema.sql). Tekrar çalıştırılabilir.
 create table if not exists public.pazarlama_kisileri (
   id            text primary key,              -- K001...

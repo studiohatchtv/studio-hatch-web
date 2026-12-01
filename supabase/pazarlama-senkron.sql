@@ -1,5 +1,6 @@
 -- studio HATCH · Pazarlama Listesi otomatik senkron (DASHBOARD projesi: qchvgklnydqizjoosfpd)
--- Flow'daki kiosk / web bülteni / HATCH'e Katıl kayıtları buraya otomatik düşer.
+-- Flow'daki kiosk / web bülteni / HATCH'e Katıl kayıtları buraya otomatik düşer (bölüm 1)
+-- ve buradan Brevo'ya gider: izinli -> liste #3, izinsiz -> liste #4 (bölüm 2).
 -- Önce pazarlama-kisileri.sql çalışmış olmalı. Tekrar çalıştırılabilir.
 -- Çalıştır: https://supabase.com/dashboard/project/qchvgklnydqizjoosfpd/sql/new
 --
@@ -109,5 +110,64 @@ end $$;
 revoke all on function public.pazarlama_kisi_ekle(text, jsonb) from public;
 grant execute on function public.pazarlama_kisi_ekle(text, jsonb) to anon;   -- gizli anahtar olmadan reddeder
 
+
+-- ============================================================
+-- 2) Pazarlama Listesi -> Brevo (Edge Function: pazarlama-brevo)
+--    E-posta izni olan -> bülten listesi #3 · izni olmayan -> #4 "İzinsiz kişiler – bülten GÖNDERİLMEZ"
+--    ÖNCE pazarlama-brevo fonksiyonunu deploy edin (functions/pazarlama-brevo/index.ts, Verify JWT kapalı).
+-- ============================================================
+create extension if not exists pg_net;
+
+-- fonksiyonla veritabanı arasındaki anahtar otomatik üretilir (kimse görmez/girmez)
+insert into public.senkron_gizli (anahtar, deger)
+  values ('brevo', replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', ''))
+  on conflict (anahtar) do nothing;
+
+create or replace function public.pazarlama_brevo_istek(p_email text, p_ad text, p_izinli boolean)
+returns void language plpgsql security definer set search_path = public as $$
+declare v_gizli text;
+begin
+  if p_email is null then return; end if;
+  select deger into v_gizli from public.senkron_gizli where anahtar = 'brevo';
+  perform net.http_post(
+    url     := 'https://qchvgklnydqizjoosfpd.supabase.co/functions/v1/pazarlama-brevo',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-gizli', v_gizli),
+    body    := jsonb_build_object('email', p_email, 'ad', p_ad, 'izinli', p_izinli),
+    timeout_milliseconds := 10000
+  );
+exception when others then
+  raise warning 'pazarlama_brevo_istek: %', sqlerrm;   -- Brevo hatası kişi kaydını engellemez
+end $$;
+revoke all on function public.pazarlama_brevo_istek(text, text, boolean) from public, anon, authenticated;
+
+create or replace function public.trg_pazarlama_brevo()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if tg_op = 'UPDATE' and new.email is not distinct from old.email and new.izin_eposta = old.izin_eposta then
+    return new;   -- sadece yeni kişi, e-posta değişikliği veya izin değişikliği Brevo'ya gider
+  end if;
+  perform public.pazarlama_brevo_istek(new.email, new.ad, new.izin_eposta);
+  return new;
+end $$;
+
+drop trigger if exists trg_pazarlama_kisileri_brevo on public.pazarlama_kisileri;
+create trigger trg_pazarlama_kisileri_brevo
+  after insert or update of email, izin_eposta on public.pazarlama_kisileri
+  for each row execute function public.trg_pazarlama_brevo();
+
+-- Mevcut tüm kişileri bir kez Brevo'ya gönderir (tekrar çalıştırmak güvenli)
+create or replace function public.pazarlama_brevo_tumu()
+returns int language plpgsql security definer set search_path = public as $$
+declare n int := 0; k record;
+begin
+  for k in select email, ad, izin_eposta from public.pazarlama_kisileri where email is not null order by id loop
+    perform public.pazarlama_brevo_istek(k.email, k.ad, k.izin_eposta); n := n + 1;
+  end loop;
+  return n;
+end $$;
+revoke all on function public.pazarlama_brevo_tumu() from public, anon, authenticated;
+
 notify pgrst, 'reload schema';
--- Bitti. Sonra: senkron_gizli'ye anahtarı girin, ardından Flow tarafındaki update-pazarlama-senkron.sql'i çalıştırın.
+-- Bitti. Sonra: senkron_gizli'ye 'flow' anahtarını girin, ardından Flow tarafındaki update-pazarlama-senkron.sql'i çalıştırın.
+-- Mevcut kişileri Brevo'ya bir kez göndermek için:  select public.pazarlama_brevo_tumu();
+-- Kontrol:  select status_code, content from net._http_response order by created desc limit 10;
